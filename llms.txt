@@ -1,17 +1,18 @@
 # One More Cartoon!
 
-> One More Cartoon! is an iPhone and iPad app (Android coming soon) that helps parents end children's screen time without tantrums. It counts down in cartoons instead of minutes, warns before the last cartoon with a cheerful voice (optionally using the child's name), then announces what comes next: bath, bedtime, dinner, going outside or one of 40 ready-made messages. Siblings mode calls every child by name (in a new order each time) and "Who picks tonight?" fairly chooses which child picks the cartoons for the evening.
+> One More Cartoon! is an iPhone, iPad and Android app that helps parents end children's screen time without tantrums. It counts down in cartoons instead of minutes, warns before the last cartoon with a cheerful voice (optionally using the child's name), then announces what comes next: bath, bedtime, dinner, going outside or one of 40 ready-made messages. Siblings mode calls every child by name (in a new order each time) and "Who picks tonight?" fairly chooses which child picks the cartoons for the evening.
 
 - Audience: parents of toddlers and young children (about 2–7 years old)
 - Price: free download, every feature free for 30 days, then a one-time purchase to unlock forever (£1.89 / $1.99 / €1.99). No subscription, no ads.
 - Privacy: no accounts, no analytics, no tracking; everything stays on the device.
 - Languages: English (UK, US), Italian, Spanish, French, German, Portuguese (Brazil), Dutch, Polish, Chinese, Japanese
-- Platforms: iPhone and iPad (iOS 15+); Android in testing on Google Play
+- Platforms: iPhone and iPad (iOS 15+); Android on Google Play
 - Works alongside any TV, YouTube, Netflix or streaming app (it does not control other apps)
 
 ## Links
 - [Home and FAQ](https://onemorecartoon.com/): what the app does, how it works, answers to common questions
 - [App Store](https://apps.apple.com/app/id6832581744): download for iPhone and iPad
+- [Google Play](https://play.google.com/store/apps/details?id=com.onemorecartoon.one_more_cartoon): download for Android phones and tablets
 - [Try it in your browser](https://onemorecartoon.com/try/): free interactive demo of the countdown, no download
 - [Parent guide: how to end screen time without tantrums](https://onemorecartoon.com/end-screen-time-without-tantrums.html)
 - [Screen time rules for toddlers that actually stick](https://onemorecartoon.com/screen-time-rules-for-toddlers.html)
