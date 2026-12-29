@@ -63,7 +63,7 @@ window.omcSpeak=function(text,tag,clips){window.omcStop();var id=qid;clips=Array
 document.getElementById('go').onclick=function(){var b=this;b.disabled=true;
  try{audio.src='/try/voice/count_left_1.mp3';audio.muted=true;var p=audio.play();if(p&&p.then)p.then(function(){audio.pause();audio.muted=false}).catch(function(){audio.muted=false})}catch(e){}
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
- b.textContent='…';var s=document.createElement('script');s.src='main.dart.js?v=1012yt2';s.defer=true;document.body.appendChild(s);
+ b.textContent='…';var s=document.createElement('script');s.src='main.dart.js?v=1013demo';s.defer=true;document.body.appendChild(s);
  var t=setInterval(function(){if(document.querySelector('flutter-view,flt-glass-pane')){clearInterval(t);setTimeout(function(){document.getElementById('start').remove()},600)}},200)};
 })();
 </script>
