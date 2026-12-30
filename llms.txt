@@ -7,7 +7,8 @@
 - Privacy: no accounts, and no ads, analytics or tracking from us; settings stay on the device. In the YouTube mode the videos are played by YouTube's own player, which may show its own ads and handles data under Google's privacy policy; search words are sent to our server only to find the videos.
 - Languages: English (UK, US), Italian, Spanish, French, German, Portuguese (Brazil), Dutch, Polish, Chinese, Japanese
 - Platforms: iPhone and iPad (iOS 15+); Android on Google Play
-- Works alongside any TV, YouTube, Netflix or streaming app (it does not control other apps)
+- YouTube mode: videos from official kids' channels (or a search) play inside the app with YouTube's own player; the app counts each video and stops at zero. Optional parent lock (the phone's PIN, fingerprint or face) and a maximum length per cartoon (10 to 60 minutes)
+- Timer mode: works alongside any TV, Netflix, Disney+ or other streaming app (it does not control other apps)
 
 ## Links
 - [Home and FAQ](https://onemorecartoon.com/): what the app does, how it works, answers to common questions
