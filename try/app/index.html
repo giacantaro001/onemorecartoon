@@ -11,6 +11,7 @@ html,body{margin:0;height:100%;background:#3dd6f5;overflow:hidden;font-family:Fr
 #go{all:unset;cursor:pointer;background:#ffd23f;color:#1b1530;border:4px solid #1b1530;border-radius:20px;box-shadow:5px 5px 0 #ff5fa2;font:900 28px Impact,'Arial Black',sans-serif;padding:14px 34px;letter-spacing:1px}
 #go[disabled]{opacity:.6}
 #note{max-width:330px;font:600 15px system-ui,sans-serif;color:#1b1530;background:#fff;border:3px solid #1b1530;border-radius:14px;padding:10px 12px;margin:0}
+#dots{margin:0;font-size:20px;letter-spacing:10px;color:#1b1530;animation:bl .7s infinite alternate}@keyframes bl{from{opacity:.2}to{opacity:1}}
 #bar{position:fixed;top:0;left:0;right:0;height:0;z-index:5}
 </style></head><body>
 <div id="start"><img src="/apple-touch-icon.png" alt=""><p class="logo">ONE MORE<br>CARTOON!</p>
@@ -29,6 +30,8 @@ var TXT={
  pl:['Włącz dźwięk! To prawdziwa aplikacja. Jedyna różnica: każda bajka trwa 10 sekund. W aplikacji ustawiasz prawdziwą długość.','URUCHOM DEMO'],
  zh:['请打开声音！这就是真实的应用。唯一的区别：每集只有 10 秒。在应用里可以设置真实时长。','开始演示'],
  ja:['音をオンに！これは本物のアプリです。違いはひとつだけ：1本が10秒です。アプリでは本当の長さを設定できます。','デモを始める']};
+var SND={en:'Turn your sound on',it:'Alza il volume',es:'Sube el volumen',fr:'Montez le son',de:'Ton an',
+ 'pt-br':'Ligue o som',nl:'Geluid aan',pl:'Włącz dźwięk',zh:'请打开声音',ja:'音をオンに'};
 var lang='en';try{var q=new URLSearchParams(location.search).get('lang');if(q&&MAP[q])lang=q;else{var c=localStorage.getItem('omc_lang');if(c&&MAP[c])lang=c}}catch(e){}
 if(lang==='en'&&!/[?&]lang=/.test(location.search)){var n=(navigator.language||'').toLowerCase();if(n.indexOf('pt')===0)lang='pt-br';else{n=n.split('-')[0];if(MAP[n])lang=n}}
 document.getElementById('note').textContent=TXT[lang][0];document.getElementById('go').textContent='▶ '+TXT[lang][1];
@@ -49,7 +52,7 @@ function url(p){var m=/^assets\/voice\/([A-Za-z]+)\/(names\/)?([^\/]+)\.mp3$/.ex
  if(m[2])return L==='en'?'/try/voice/names/'+m[3]+'.mp3':'/try/voice/'+L+'/n_'+m[3]+'.mp3';return L==='en'?'/try/voice/'+m[3]+'.mp3':'/try/voice/'+L+'/'+m[3]+'.mp3'}
 function exists(u){if(u in ok)return Promise.resolve(ok[u]);return fetch(u,{method:'HEAD'}).then(function(r){return ok[u]=r.ok}).catch(function(){return ok[u]=false})}
 function tts(t,tag){return new Promise(function(res){try{var x=new SpeechSynthesisUtterance(t);x.lang=tag;x.onend=res;x.onerror=res;speechSynthesis.speak(x)}catch(e){res()}})}
-function playUrl(u){return new Promise(function(res){audio.onended=res;audio.onerror=res;audio.src=u;try{var p=audio.play();if(p&&p.catch)p.catch(res)}catch(e){res()}})}
+function playUrl(u){return new Promise(function(res){audio.onended=res;audio.onerror=res;audio.muted=false;audio.src=u;try{var p=audio.play();if(p&&p.catch)p.catch(res)}catch(e){res()}})}
 window.omcStop=function(){qid++;try{audio.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
 window.omcSpeak=function(text,tag,clips){window.omcStop();var id=qid;clips=Array.prototype.slice.call(clips||[]);
  var items=clips.map(function(c){if(c.indexOf('tts:')===0)return{t:c.slice(4)};var u=url(c);return u?{u:u}:{bad:1}});
@@ -59,12 +62,26 @@ window.omcSpeak=function(text,tag,clips){window.omcStop();var id=qid;clips=Array
   if(!good){tts(text,tag);return true}
   (function next(i){if(id!==qid||i>=items.length)return;var it=items[i];(it.t?tts(it.t,tag):playUrl(it.u)).then(function(){next(i+1)})})(0);
   return true})};
-// ---- start: unlock audio inside the tap, then load the app
-document.getElementById('go').onclick=function(){var b=this;b.disabled=true;
- try{audio.src='/try/voice/count_left_1.mp3';audio.muted=true;var p=audio.play();if(p&&p.then)p.then(function(){audio.pause();audio.muted=false}).catch(function(){audio.muted=false})}catch(e){}
- try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}
- b.textContent='…';var s=document.createElement('script');s.src='main.dart.js?v=1013demo3';s.defer=true;document.body.appendChild(s);
- var t=setInterval(function(){if(document.querySelector('flutter-view,flt-glass-pane')){clearInterval(t);setTimeout(function(){document.getElementById('start').remove()},600)}},200)};
+// ---- sound: a browser plays it only after a tap on the page, so the first tap anywhere unlocks it
+// (the voice never speaks before a tap: it starts with PLAY or with the first cartoon chosen).
+// touchend, click and keydown count as a tap in every browser; if an attempt is refused, the next tap tries again.
+var EV=['touchend','click','keydown'],lock=0; // 0 locked, 1 trying, 2 open
+function unlock(){if(lock)return;lock=1;var id=qid;
+ function done(ok){audio.muted=false;lock=ok?2:0;if(ok)EV.forEach(function(n){window.removeEventListener(n,unlock,true)})}
+ try{audio.muted=true;audio.src='/try/voice/count_left_1.mp3';var p=audio.play();
+  if(p&&p.then)p.then(function(){if(id===qid)audio.pause();done(true)},function(e){done(!(e&&e.name==='NotAllowedError'))});else done(true)}catch(e){done(false)}
+ try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}}
+EV.forEach(function(n){window.addEventListener(n,unlock,true)});
+// ---- start: load the app
+function start(){var s=document.createElement('script');s.src='main.dart.js?v=1013demo3';s.defer=true;document.body.appendChild(s);
+ var t=setInterval(function(){if(document.querySelector('flutter-view,flt-glass-pane')){clearInterval(t);setTimeout(function(){document.getElementById('start').remove()},600)}},200)}
+// Inside the Try page, whose banner already says what the demo is, the app starts by itself.
+// Opened on its own it waits for the button, under the note about the ten seconds.
+var framed=true;try{framed=window.top!==window.self}catch(e){}
+var go=document.getElementById('go');
+if(framed){document.getElementById('note').textContent='\uD83D\uDD0A '+SND[lang];
+ var d=document.createElement('p');d.id='dots';d.textContent='\u25CF\u25CF\u25CF';go.parentNode.replaceChild(d,go);start()}
+else go.onclick=function(){this.disabled=true;this.textContent='\u2026';start()};
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c11cfea035074ed38077c78b3e4a947c"}'></script><!-- End Cloudflare Web Analytics -->
